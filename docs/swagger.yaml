@@ -1,0 +1,151 @@
+basePath: /api/v1
+definitions:
+  model.NutrientResult:
+    properties:
+      eer_pop:
+        type: number
+      elastic_range_max:
+        type: number
+      elastic_range_min:
+        type: number
+      min_ul:
+        type: number
+      name:
+        type: string
+      nd_pop:
+        type: number
+      supply_target:
+        type: number
+      tmi_pop:
+        type: number
+      ul_check:
+        type: boolean
+      unit:
+        type: string
+    type: object
+  model.NutritionResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/model.ResponseData'
+      message:
+        type: string
+    type: object
+  model.OriginalRequest:
+    properties:
+      code:
+        type: integer
+      data:
+        properties:
+          id:
+            type: integer
+          name:
+            type: string
+          subclass:
+            items:
+              properties:
+                analyze:
+                  items:
+                    properties:
+                      ear:
+                        type: number
+                      eer:
+                        type: number
+                      max:
+                        type: number
+                      min:
+                        type: number
+                      name:
+                        type: string
+                      target:
+                        type: string
+                      ul:
+                        type: number
+                      unit:
+                        type: string
+                    type: object
+                  type: array
+                dsgValue:
+                  properties:
+                    aveActivity:
+                      type: string
+                    avgAge:
+                      type: integer
+                    avgEnergy:
+                      type: integer
+                    crowd:
+                      items:
+                        properties:
+                          activity:
+                            type: integer
+                          age:
+                            type: integer
+                          female:
+                            type: integer
+                          man:
+                            type: integer
+                        type: object
+                      type: array
+                    sex:
+                      type: string
+                  type: object
+                id:
+                  type: integer
+                sn:
+                  type: string
+                subtitle:
+                  type: string
+                tag:
+                  items:
+                    type: string
+                  type: array
+                title:
+                  type: string
+              type: object
+            type: array
+        type: object
+      message:
+        type: string
+    type: object
+  model.ResponseData:
+    properties:
+      nutrients:
+        items:
+          $ref: '#/definitions/model.NutrientResult'
+        type: array
+      total_population:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: 混合人群营养目标设计系统 - 基于七步计算法设计混合人群的营养摄入目标
+  title: 混合人群营养目标设计系统 API
+  version: "1.0"
+paths:
+  /nutrition/calculate:
+    post:
+      consumes:
+      - application/json
+      description: 根据七步计算法计算混合人群的11种微量营养素摄入目标
+      parameters:
+      - description: 人群数据数组(支持age_X.json格式)
+        in: body
+        name: request
+        required: true
+        schema:
+          items:
+            $ref: '#/definitions/model.OriginalRequest'
+          type: array
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.NutritionResponse'
+      summary: 计算混合人群营养目标
+      tags:
+      - 营养计算
+swagger: "2.0"
