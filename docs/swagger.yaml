@@ -1,0 +1,205 @@
+swagger: "2.0"
+info:
+  description: 基于Go语言的混合人群营养目标设计系统，用于为非均匀性混合人群制定科学的营养素摄入目标。
+  title: 混合人群营养目标设计系统
+  termsOfService: http://swagger.io/terms/
+  contact:
+    name: API Support
+    url: http://www.swagger.io/support
+    email: support@swagger.io
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  version: "1.0"
+host: localhost:8081
+basePath: /
+paths:
+  /api/v1/health:
+    get:
+      description: 检查服务运行状态
+      produces:
+      - application/json
+      tags:
+      - 系统
+      summary: 健康检查
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.HealthResponse'
+  /api/v1/nutrition/calculate:
+    post:
+      description: 根据输入的人群结构数据，计算11种微量营养素的混合人群营养目标
+      consumes:
+      - application/json
+      produces:
+      - application/json
+      tags:
+      - 营养计算
+      summary: 计算混合人群营养目标
+      parameters:
+      - description: 计算请求参数
+        name: request
+        in: body
+        required: true
+        schema:
+          $ref: '#/definitions/request.CalculateRequest'
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/response.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.CalculateResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.CalculateResponse'
+definitions:
+  request.CalculateRequest:
+    type: object
+    required:
+    - subgroups
+    properties:
+      cv_intake:
+        type: number
+      elasticity_range:
+        type: number
+      subgroups:
+        type: array
+        items:
+          $ref: '#/definitions/request.SubgroupInput'
+      supply_factor:
+        type: number
+  request.SubgroupInput:
+    type: object
+    required:
+    - activity_level
+    - age
+    - female_count
+    - male_count
+    properties:
+      activity_level:
+        type: integer
+        maximum: 3
+        minimum: 1
+      age:
+        type: integer
+        maximum: 80
+        minimum: 1
+      female_count:
+        type: integer
+        minimum: 0
+      male_count:
+        type: integer
+        minimum: 0
+  response.CalculationParams:
+    type: object
+    properties:
+      cv_intake:
+        type: number
+      elasticity_range:
+        type: number
+      supply_factor:
+        type: number
+  response.CalculationResult:
+    type: object
+    properties:
+      calculation_params:
+        $ref: '#/definitions/response.CalculationParams'
+      nutrients:
+        type: array
+        items:
+          $ref: '#/definitions/response.NutrientResult'
+      subgroup_details:
+        type: array
+        items:
+          $ref: '#/definitions/response.SubgroupDetail'
+      total_population:
+        type: integer
+      weighted_eer:
+        type: number
+  response.CalculateResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/response.CalculationResult'
+      message:
+        type: string
+  response.HealthData:
+    type: object
+    properties:
+      status:
+        type: string
+      version:
+        type: string
+  response.HealthResponse:
+    type: object
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/response.HealthData'
+      message:
+        type: string
+  response.NutrientResult:
+    type: object
+    properties:
+      elasticity_max:
+        type: number
+      elasticity_min:
+        type: number
+      min_ul:
+        type: number
+      name:
+        type: string
+      nutrient_density:
+        type: number
+      safety_check:
+        type: string
+      subgroup_values:
+        type: array
+        items:
+          $ref: '#/definitions/response.SubgroupValue'
+      supply_target:
+        type: number
+      unit:
+        type: string
+      weighted_tmi:
+        type: number
+  response.SubgroupDetail:
+    type: object
+    properties:
+      age:
+        type: integer
+      female_count:
+        type: integer
+      female_eer:
+        type: number
+      male_count:
+        type: integer
+      male_eer:
+        type: number
+      total_count:
+        type: integer
+      weighted_eer:
+        type: number
+  response.SubgroupValue:
+    type: object
+    properties:
+      age:
+        type: integer
+      ear:
+        type: number
+      eer:
+        type: number
+      sex:
+        type: string
+      tmi:
+        type: number
+      ul:
+        type: number

@@ -1,0 +1,31 @@
+{
+  "subgroups": [
+    {
+      "age": 2,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2
+    },
+    {
+      "age": 3,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2
+    },
+    {
+      "age": 4,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2
+    },
+    {
+      "age": 5,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2
+    }
+  ],
+  "cv_intake": 0.10,
+  "supply_factor": 1.15,
+  "elasticity_range": 0.10
+}
