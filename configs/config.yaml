@@ -1,0 +1,27 @@
+server:
+  port: 8080
+  mode: "debug"  # debug/release
+
+log:
+  level: "info"
+  format: "json"
+
+calculation:
+  default_cv: 0.10              # 默认变异系数
+  default_supply_factor: 1.15   # 默认供应系数
+  acceptable_range_percent: 0.10 # 弹性范围百分比
+  safety_margin_percent: 0.80   # 安全边界百分比
+
+nutrients:
+  supported:
+    - "钙"
+    - "铁"
+    - "锌"
+    - "碘"
+    - "维生素A"
+    - "维生素C"
+    - "维生素E"
+    - "维生素B1"
+    - "维生素B2"
+    - "叶酸"
+    - "尼克酸"

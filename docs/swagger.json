@@ -1,0 +1,533 @@
+{
+    "schemes": [
+        "http",
+        "https"
+    ],
+    "swagger": "2.0",
+    "info": {
+        "description": "为非均匀性混合人群制定微量营养素摄入目标的Web API服务",
+        "title": "混合人群营养目标设计系统 API",
+        "termsOfService": "http://swagger.io/terms/",
+        "contact": {
+            "name": "API Support",
+            "email": "support@example.com"
+        },
+        "license": {
+            "name": "MIT",
+            "url": "https://opensource.org/licenses/MIT"
+        },
+        "version": "1.0.0"
+    },
+    "host": "localhost:8080",
+    "basePath": "/",
+    "paths": {
+        "/api/v1/nutrients": {
+            "get": {
+                "description": "获取系统支持的11种微量营养素信息",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "营养目标"
+                ],
+                "summary": "获取支持的营养素列表",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.NutrientsResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/nutrition/batch-calculate": {
+            "post": {
+                "description": "批量提交多年龄段数据，分别计算营养目标",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "营养目标"
+                ],
+                "summary": "批量计算混合人群营养目标",
+                "parameters": [
+                    {
+                        "description": "批量计算请求",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/domain.BatchCalculateRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.BatchCalculateResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/domain.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/domain.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v1/nutrition/calculate": {
+            "post": {
+                "description": "根据人群结构和营养素标准，计算11种微量营养素的摄入目标",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "营养目标"
+                ],
+                "summary": "计算混合人群营养目标",
+                "parameters": [
+                    {
+                        "description": "计算请求",
+                        "name": "request",
+                        "in": "body",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/domain.CalculateRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.CalculateResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "Bad Request",
+                        "schema": {
+                            "$ref": "#/definitions/domain.ErrorResponse"
+                        }
+                    },
+                    "500": {
+                        "description": "Internal Server Error",
+                        "schema": {
+                            "$ref": "#/definitions/domain.ErrorResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/health": {
+            "get": {
+                "description": "检查服务健康状态",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "健康检查"
+                ],
+                "summary": "健康检查",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/domain.HealthResponse"
+                        }
+                    }
+                }
+            }
+        },
+        "/ready": {
+            "get": {
+                "description": "检查服务是否就绪",
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "健康检查"
+                ],
+                "summary": "就绪检查",
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "type": "object",
+                            "additionalProperties": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "definitions": {
+        "domain.AgeGroupData": {
+            "type": "object",
+            "required": [
+                "age",
+                "nutrients"
+            ],
+            "properties": {
+                "activity_level": {
+                    "type": "integer",
+                    "maximum": 3,
+                    "minimum": 1
+                },
+                "age": {
+                    "type": "integer",
+                    "maximum": 120,
+                    "minimum": 0
+                },
+                "female_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "male_count": {
+                    "type": "integer",
+                    "minimum": 0
+                },
+                "nutrients": {
+                    "type": "object",
+                    "additionalProperties": {
+                        "$ref": "#/definitions/domain.NutrientInput"
+                    }
+                }
+            }
+        },
+        "domain.BatchCalculateRequest": {
+            "type": "object",
+            "required": [
+                "age_groups"
+            ],
+            "properties": {
+                "age_groups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.AgeGroupData"
+                    }
+                },
+                "cv_intake": {
+                    "type": "number",
+                    "maximum": 0.5,
+                    "minimum": 0
+                },
+                "supply_factor": {
+                    "type": "number",
+                    "maximum": 2,
+                    "minimum": 1
+                }
+            }
+        },
+        "domain.BatchCalculateResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/domain.ResponseCode"
+                },
+                "data": {
+                    "$ref": "#/definitions/domain.BatchCalculationResult"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.BatchCalculationResult": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "results": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.CalculationResult"
+                    }
+                }
+            }
+        },
+        "domain.CalculateRequest": {
+            "type": "object",
+            "required": [
+                "age_groups"
+            ],
+            "properties": {
+                "age_groups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.AgeGroupData"
+                    }
+                },
+                "cv_intake": {
+                    "type": "number",
+                    "maximum": 0.5,
+                    "minimum": 0
+                },
+                "supply_factor": {
+                    "type": "number",
+                    "maximum": 2,
+                    "minimum": 1
+                }
+            }
+        },
+        "domain.CalculateResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "$ref": "#/definitions/domain.ResponseCode"
+                },
+                "data": {
+                    "$ref": "#/definitions/domain.CalculationResult"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.CalculationResult": {
+            "type": "object",
+            "properties": {
+                "cv_intake": {
+                    "type": "number"
+                },
+                "eer_pop": {
+                    "type": "number"
+                },
+                "nutrients": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.NutrientResult"
+                    }
+                },
+                "subgroups": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.SubgroupDetail"
+                    }
+                },
+                "supply_factor": {
+                    "type": "number"
+                },
+                "total_population": {
+                    "type": "integer"
+                }
+            }
+        },
+        "domain.ErrorResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.HealthResponse": {
+            "type": "object",
+            "properties": {
+                "status": {
+                    "type": "string"
+                },
+                "timestamp": {
+                    "type": "integer"
+                },
+                "version": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.NutrientInfo": {
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string"
+                },
+                "unit": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.NutrientInput": {
+            "type": "object",
+            "required": [
+                "unit"
+            ],
+            "properties": {
+                "ear": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "eer": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "ul": {
+                    "type": "number",
+                    "minimum": 0
+                },
+                "unit": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.NutrientResult": {
+            "type": "object",
+            "properties": {
+                "acceptable_range": {
+                    "description": "可接受范围",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/domain.Range"
+                        }
+                    ]
+                },
+                "eer_pop": {
+                    "description": "加权平均能量需要量",
+                    "type": "number"
+                },
+                "nd_pop": {
+                    "description": "营养素密度",
+                    "type": "number"
+                },
+                "nutrient_name": {
+                    "type": "string"
+                },
+                "safety_check": {
+                    "description": "安全性检查",
+                    "allOf": [
+                        {
+                            "$ref": "#/definitions/domain.SafetyCheck"
+                        }
+                    ]
+                },
+                "supply_target": {
+                    "description": "食谱供应目标",
+                    "type": "number"
+                },
+                "tmi_pop": {
+                    "description": "加权平均靶摄入量",
+                    "type": "number"
+                },
+                "unit": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.NutrientsData": {
+            "type": "object",
+            "properties": {
+                "count": {
+                    "type": "integer"
+                },
+                "nutrients": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/domain.NutrientInfo"
+                    }
+                }
+            }
+        },
+        "domain.NutrientsResponse": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer"
+                },
+                "data": {
+                    "$ref": "#/definitions/domain.NutrientsData"
+                },
+                "message": {
+                    "type": "string"
+                }
+            }
+        },
+        "domain.Range": {
+            "type": "object",
+            "properties": {
+                "max": {
+                    "type": "number"
+                },
+                "min": {
+                    "type": "number"
+                }
+            }
+        },
+        "domain.ResponseCode": {
+            "type": "integer",
+            "enum": [
+                0,
+                1,
+                400001,
+                400002,
+                400003,
+                400004,
+                500001,
+                500002
+            ],
+            "x-enum-varnames": [
+                "CodeSuccess",
+                "CodeError",
+                "CodeInvalidParam",
+                "CodeInvalidJSON",
+                "CodeValidationError",
+                "CodeInvalidNutrient",
+                "CodeInternalError",
+                "CodeCalculationError"
+            ]
+        },
+        "domain.SafetyCheck": {
+            "type": "object",
+            "properties": {
+                "min_ul": {
+                    "type": "number"
+                },
+                "safety_margin": {
+                    "description": "\"safe\", \"warning\", \"danger\"",
+                    "type": "string"
+                },
+                "ul_violation": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "domain.SubgroupDetail": {
+            "type": "object",
+            "properties": {
+                "activity_level": {
+                    "type": "integer"
+                },
+                "age": {
+                    "type": "integer"
+                },
+                "count": {
+                    "type": "integer"
+                },
+                "eer": {
+                    "type": "number"
+                },
+                "gender": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

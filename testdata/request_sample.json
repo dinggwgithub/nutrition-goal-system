@@ -1,0 +1,82 @@
+{
+  "cv_intake": 0.10,
+  "supply_factor": 1.15,
+  "age_groups": [
+    {
+      "age": 2,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2,
+      "nutrients": {
+        "钙": {"ear": 400, "eer": 1050, "ul": 1500, "unit": "mg/d"},
+        "铁": {"ear": 7, "eer": 1050, "ul": 25, "unit": "mg/d"},
+        "锌": {"ear": 3.2, "eer": 1050, "ul": 9, "unit": "mg/d"},
+        "碘": {"ear": 65, "eer": 1050, "ul": 200, "unit": "μg/d"},
+        "维生素A": {"ear": 250, "eer": 1050, "ul": 700, "unit": "μgRAE/d"},
+        "维生素C": {"ear": 35, "eer": 1050, "ul": 400, "unit": "mg/d"},
+        "维生素E": {"ear": 0, "eer": 1050, "ul": 150, "unit": "mgα-TE/d"},
+        "维生素B1": {"ear": 0.5, "eer": 1050, "ul": 0, "unit": "mg/d"},
+        "维生素B2": {"ear": 0.6, "eer": 1050, "ul": 0, "unit": "mg/d"},
+        "叶酸": {"ear": 130, "eer": 1050, "ul": 300, "unit": "μgDFE/d"},
+        "尼克酸": {"ear": 5, "eer": 1050, "ul": 11, "unit": "mgNE/d"}
+      }
+    },
+    {
+      "age": 3,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2,
+      "nutrients": {
+        "钙": {"ear": 400, "eer": 1200, "ul": 1500, "unit": "mg/d"},
+        "铁": {"ear": 7, "eer": 1200, "ul": 25, "unit": "mg/d"},
+        "锌": {"ear": 3.2, "eer": 1200, "ul": 9, "unit": "mg/d"},
+        "碘": {"ear": 65, "eer": 1200, "ul": 200, "unit": "μg/d"},
+        "维生素A": {"ear": 250, "eer": 1200, "ul": 700, "unit": "μgRAE/d"},
+        "维生素C": {"ear": 35, "eer": 1200, "ul": 400, "unit": "mg/d"},
+        "维生素E": {"ear": 0, "eer": 1200, "ul": 150, "unit": "mgα-TE/d"},
+        "维生素B1": {"ear": 0.5, "eer": 1200, "ul": 0, "unit": "mg/d"},
+        "维生素B2": {"ear": 0.6, "eer": 1200, "ul": 0, "unit": "mg/d"},
+        "叶酸": {"ear": 130, "eer": 1200, "ul": 300, "unit": "μgDFE/d"},
+        "尼克酸": {"ear": 5, "eer": 1200, "ul": 11, "unit": "mgNE/d"}
+      }
+    },
+    {
+      "age": 4,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2,
+      "nutrients": {
+        "钙": {"ear": 500, "eer": 1275, "ul": 2000, "unit": "mg/d"},
+        "铁": {"ear": 7, "eer": 1275, "ul": 30, "unit": "mg/d"},
+        "锌": {"ear": 4.6, "eer": 1275, "ul": 13, "unit": "mg/d"},
+        "碘": {"ear": 65, "eer": 1275, "ul": 200, "unit": "μg/d"},
+        "维生素A": {"ear": 280, "eer": 1275, "ul": 1000, "unit": "μgRAE/d"},
+        "维生素C": {"ear": 40, "eer": 1275, "ul": 600, "unit": "mg/d"},
+        "维生素E": {"ear": 0, "eer": 1275, "ul": 200, "unit": "mgα-TE/d"},
+        "维生素B1": {"ear": 0.7, "eer": 1275, "ul": 0, "unit": "mg/d"},
+        "维生素B2": {"ear": 0.7, "eer": 1275, "ul": 0, "unit": "mg/d"},
+        "叶酸": {"ear": 160, "eer": 1275, "ul": 400, "unit": "μgDFE/d"},
+        "尼克酸": {"ear": 6, "eer": 1275, "ul": 15, "unit": "mgNE/d"}
+      }
+    },
+    {
+      "age": 5,
+      "male_count": 100,
+      "female_count": 100,
+      "activity_level": 2,
+      "nutrients": {
+        "钙": {"ear": 500, "eer": 1350, "ul": 2000, "unit": "mg/d"},
+        "铁": {"ear": 7, "eer": 1350, "ul": 30, "unit": "mg/d"},
+        "锌": {"ear": 4.6, "eer": 1350, "ul": 13, "unit": "mg/d"},
+        "碘": {"ear": 65, "eer": 1350, "ul": 200, "unit": "μg/d"},
+        "维生素A": {"ear": 280, "eer": 1350, "ul": 1000, "unit": "μgRAE/d"},
+        "维生素C": {"ear": 40, "eer": 1350, "ul": 600, "unit": "mg/d"},
+        "维生素E": {"ear": 0, "eer": 1350, "ul": 200, "unit": "mgα-TE/d"},
+        "维生素B1": {"ear": 0.7, "eer": 1350, "ul": 0, "unit": "mg/d"},
+        "维生素B2": {"ear": 0.7, "eer": 1350, "ul": 0, "unit": "mg/d"},
+        "叶酸": {"ear": 160, "eer": 1350, "ul": 400, "unit": "μgDFE/d"},
+        "尼克酸": {"ear": 6, "eer": 1350, "ul": 15, "unit": "mgNE/d"}
+      }
+    }
+  ]
+}

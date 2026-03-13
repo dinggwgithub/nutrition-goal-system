@@ -1,0 +1,358 @@
+basePath: /
+definitions:
+  domain.AgeGroupData:
+    properties:
+      activity_level:
+        maximum: 3
+        minimum: 1
+        type: integer
+      age:
+        maximum: 120
+        minimum: 0
+        type: integer
+      female_count:
+        minimum: 0
+        type: integer
+      male_count:
+        minimum: 0
+        type: integer
+      nutrients:
+        additionalProperties:
+          $ref: '#/definitions/domain.NutrientInput'
+        type: object
+    required:
+    - age
+    - nutrients
+    type: object
+  domain.BatchCalculateRequest:
+    properties:
+      age_groups:
+        items:
+          $ref: '#/definitions/domain.AgeGroupData'
+        type: array
+      cv_intake:
+        maximum: 0.5
+        minimum: 0
+        type: number
+      supply_factor:
+        maximum: 2
+        minimum: 1
+        type: number
+    required:
+    - age_groups
+    type: object
+  domain.BatchCalculateResponse:
+    properties:
+      code:
+        $ref: '#/definitions/domain.ResponseCode'
+      data:
+        $ref: '#/definitions/domain.BatchCalculationResult'
+      message:
+        type: string
+    type: object
+  domain.BatchCalculationResult:
+    properties:
+      count:
+        type: integer
+      results:
+        items:
+          $ref: '#/definitions/domain.CalculationResult'
+        type: array
+    type: object
+  domain.CalculateRequest:
+    properties:
+      age_groups:
+        items:
+          $ref: '#/definitions/domain.AgeGroupData'
+        type: array
+      cv_intake:
+        maximum: 0.5
+        minimum: 0
+        type: number
+      supply_factor:
+        maximum: 2
+        minimum: 1
+        type: number
+    required:
+    - age_groups
+    type: object
+  domain.CalculateResponse:
+    properties:
+      code:
+        $ref: '#/definitions/domain.ResponseCode'
+      data:
+        $ref: '#/definitions/domain.CalculationResult'
+      message:
+        type: string
+    type: object
+  domain.CalculationResult:
+    properties:
+      cv_intake:
+        type: number
+      eer_pop:
+        type: number
+      nutrients:
+        items:
+          $ref: '#/definitions/domain.NutrientResult'
+        type: array
+      subgroups:
+        items:
+          $ref: '#/definitions/domain.SubgroupDetail'
+        type: array
+      supply_factor:
+        type: number
+      total_population:
+        type: integer
+    type: object
+  domain.ErrorResponse:
+    properties:
+      code:
+        type: integer
+      message:
+        type: string
+    type: object
+  domain.HealthResponse:
+    properties:
+      status:
+        type: string
+      timestamp:
+        type: integer
+      version:
+        type: string
+    type: object
+  domain.NutrientInfo:
+    properties:
+      name:
+        type: string
+      unit:
+        type: string
+    type: object
+  domain.NutrientInput:
+    properties:
+      ear:
+        minimum: 0
+        type: number
+      eer:
+        minimum: 0
+        type: number
+      ul:
+        minimum: 0
+        type: number
+      unit:
+        type: string
+    required:
+    - unit
+    type: object
+  domain.NutrientResult:
+    properties:
+      acceptable_range:
+        allOf:
+        - $ref: '#/definitions/domain.Range'
+        description: 可接受范围
+      eer_pop:
+        description: 加权平均能量需要量
+        type: number
+      nd_pop:
+        description: 营养素密度
+        type: number
+      nutrient_name:
+        type: string
+      safety_check:
+        allOf:
+        - $ref: '#/definitions/domain.SafetyCheck'
+        description: 安全性检查
+      supply_target:
+        description: 食谱供应目标
+        type: number
+      tmi_pop:
+        description: 加权平均靶摄入量
+        type: number
+      unit:
+        type: string
+    type: object
+  domain.NutrientsData:
+    properties:
+      count:
+        type: integer
+      nutrients:
+        items:
+          $ref: '#/definitions/domain.NutrientInfo'
+        type: array
+    type: object
+  domain.NutrientsResponse:
+    properties:
+      code:
+        type: integer
+      data:
+        $ref: '#/definitions/domain.NutrientsData'
+      message:
+        type: string
+    type: object
+  domain.Range:
+    properties:
+      max:
+        type: number
+      min:
+        type: number
+    type: object
+  domain.ResponseCode:
+    enum:
+    - 0
+    - 1
+    - 400001
+    - 400002
+    - 400003
+    - 400004
+    - 500001
+    - 500002
+    type: integer
+    x-enum-varnames:
+    - CodeSuccess
+    - CodeError
+    - CodeInvalidParam
+    - CodeInvalidJSON
+    - CodeValidationError
+    - CodeInvalidNutrient
+    - CodeInternalError
+    - CodeCalculationError
+  domain.SafetyCheck:
+    properties:
+      min_ul:
+        type: number
+      safety_margin:
+        description: '"safe", "warning", "danger"'
+        type: string
+      ul_violation:
+        type: boolean
+    type: object
+  domain.SubgroupDetail:
+    properties:
+      activity_level:
+        type: integer
+      age:
+        type: integer
+      count:
+        type: integer
+      eer:
+        type: number
+      gender:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+  description: 为非均匀性混合人群制定微量营养素摄入目标的Web API服务
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: http://swagger.io/terms/
+  title: 混合人群营养目标设计系统 API
+  version: 1.0.0
+paths:
+  /api/v1/nutrients:
+    get:
+      description: 获取系统支持的11种微量营养素信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.NutrientsResponse'
+      summary: 获取支持的营养素列表
+      tags:
+      - 营养目标
+  /api/v1/nutrition/batch-calculate:
+    post:
+      consumes:
+      - application/json
+      description: 批量提交多年龄段数据，分别计算营养目标
+      parameters:
+      - description: 批量计算请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/domain.BatchCalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.BatchCalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: 批量计算混合人群营养目标
+      tags:
+      - 营养目标
+  /api/v1/nutrition/calculate:
+    post:
+      consumes:
+      - application/json
+      description: 根据人群结构和营养素标准，计算11种微量营养素的摄入目标
+      parameters:
+      - description: 计算请求
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/domain.CalculateRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.CalculateResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/domain.ErrorResponse'
+      summary: 计算混合人群营养目标
+      tags:
+      - 营养目标
+  /health:
+    get:
+      description: 检查服务健康状态
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/domain.HealthResponse'
+      summary: 健康检查
+      tags:
+      - 健康检查
+  /ready:
+    get:
+      description: 检查服务是否就绪
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 就绪检查
+      tags:
+      - 健康检查
+schemes:
+- http
+- https
+swagger: "2.0"
