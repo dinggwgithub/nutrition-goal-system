@@ -1,0 +1,75 @@
+basePath: /api
+definitions:
+  model.Density:
+    properties:
+      per_1000kcal:
+        type: number
+      unit:
+        type: string
+    type: object
+  model.MergedNutrient:
+    properties:
+      density_unit:
+        type: string
+      merged_ear:
+        type: number
+      merged_ul:
+        type: number
+      merged_value:
+        type: number
+      name:
+        type: string
+      nutrient_density:
+        type: number
+      unit:
+        type: string
+    type: object
+  model.MergedResult:
+    properties:
+      age_range:
+        type: string
+      energy_weights:
+        additionalProperties:
+          format: float64
+          type: number
+        type: object
+      merged_nutrients:
+        items:
+          $ref: '#/definitions/model.MergedNutrient'
+        type: array
+      nutrient_density:
+        additionalProperties:
+          $ref: '#/definitions/model.Density'
+        type: object
+      total_energy:
+        type: number
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: 基于Go语言的混合人群营养目标设计系统，实现2-5岁年龄段合并营养目标的计算
+  title: 混合人群营养目标设计系统 API
+  version: "1.0"
+paths:
+  /nutrition/merged:
+    get:
+      consumes:
+      - application/json
+      description: 使用营养素密度法和能量加权平均算法计算2-5岁年龄段合并的营养目标
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.MergedResult'
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: 计算2-5岁合并营养目标
+      tags:
+      - 营养目标计算
+swagger: "2.0"
