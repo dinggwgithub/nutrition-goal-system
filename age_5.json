@@ -1,0 +1,264 @@
+{
+  "code": 0,
+  "message": "success",
+  "data": {
+    "id": 2,
+    "name": "营养素供应分析",
+    "subclass": [
+      {
+        "sn": "103177",
+        "id": 21,
+        "title": "中国居民DRIs分析",
+        "subtitle": "中体力活动, 男+女, 5岁",
+        "dsgValue": {
+          "avgAge": 5,
+          "aveActivity": "中体力活动",
+          "sex": "男+女",
+          "avgEnergy": 1350,
+          "crowd": [
+            {
+              "age": 5,
+              "man": 10,
+              "female": 10,
+              "activity": 2
+            }
+          ]
+        },
+        "tag": [
+          "名称",
+          "EAR",
+          "UL",
+          "推荐值"
+        ],
+        "analyze": [
+          {
+            "name": "能量",
+            "eer": 1350,
+            "target": "1350",
+            "min": 1215,
+            "max": 1485,
+            "unit": "kcal/d"
+          },
+          {
+            "name": "脂肪",
+            "target": "30~45",
+            "min": 30,
+            "max": 45,
+            "unit": "g/d"
+          },
+          {
+            "name": "碳水化合物",
+            "target": "169~219",
+            "min": 169,
+            "max": 219,
+            "unit": "g/d"
+          },
+          {
+            "name": "蛋白质",
+            "target": "27~68",
+            "min": 27,
+            "max": 68,
+            "unit": "g/d"
+          },
+          {
+            "name": "钙",
+            "ear": 500,
+            "target": "623",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 2000
+          },
+          {
+            "name": "磷",
+            "ear": 290,
+            "target": "363",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d"
+          },
+          {
+            "name": "钾",
+            "target": "1142",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "pi": 1800
+          },
+          {
+            "name": "钠",
+            "target": "831",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "pi": 1000
+          },
+          {
+            "name": "镁",
+            "ear": 130,
+            "target": "166",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d"
+          },
+          {
+            "name": "铁",
+            "ear": 7,
+            "target": "10.4",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 30
+          },
+          {
+            "name": "碘",
+            "ear": 65,
+            "target": "93",
+            "min": 0,
+            "max": 0,
+            "unit": "ug/d",
+            "ul": 200
+          },
+          {
+            "name": "锌",
+            "ear": 4.6,
+            "target": "5.7",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 13
+          },
+          {
+            "name": "硒",
+            "ear": 25,
+            "target": "31",
+            "min": 0,
+            "max": 0,
+            "unit": "ug/d",
+            "ul": 120
+          },
+          {
+            "name": "铜",
+            "ear": 0.3,
+            "target": "0.42",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 3
+          },
+          {
+            "name": "锰",
+            "target": "2.1",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 3.5
+          },
+          {
+            "name": "维生素A",
+            "ear": 280,
+            "target": "395",
+            "min": 0,
+            "max": 0,
+            "unit": "ugRAE/d",
+            "ul": 1000
+          },
+          {
+            "name": "维生素E",
+            "target": "7.3",
+            "min": 0,
+            "max": 0,
+            "unit": "mgα-TE/d",
+            "ul": 200
+          },
+          {
+            "name": "维生素B1",
+            "ear": 0.7,
+            "target": "0.93",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d"
+          },
+          {
+            "name": "维生素B2",
+            "ear": 0.7,
+            "target": "0.86",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d"
+          },
+          {
+            "name": "叶酸",
+            "ear": 160,
+            "target": "197",
+            "min": 0,
+            "max": 0,
+            "unit": "ugDFE/d",
+            "ul": 400
+          },
+          {
+            "name": "尼克酸",
+            "ear": 6,
+            "target": "6.8",
+            "min": 0,
+            "max": 0,
+            "unit": "mgNE/d",
+            "ul": 15
+          },
+          {
+            "name": "胆碱",
+            "target": "208",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 1000
+          },
+          {
+            "name": "生物素",
+            "target": "21",
+            "min": 0,
+            "max": 0,
+            "unit": "ug/d"
+          },
+          {
+            "name": "维生素C",
+            "ear": 40,
+            "target": "52",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d",
+            "ul": 600
+          },
+          {
+            "name": "膳食纤维",
+            "target": "10.4",
+            "min": 0,
+            "max": 0,
+            "unit": "g/d"
+          },
+          {
+            "name": "亚油酸",
+            "target": "4.2",
+            "min": 0,
+            "max": 0,
+            "unit": "%E"
+          },
+          {
+            "name": "α-亚麻酸",
+            "target": "0.62",
+            "min": 0,
+            "max": 0,
+            "unit": "%E"
+          },
+          {
+            "name": "EPA+DHA",
+            "target": "0.2",
+            "min": 0,
+            "max": 0,
+            "unit": "mg/d"
+          }
+        ]
+      }
+    ]
+  }
+}

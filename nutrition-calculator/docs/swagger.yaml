@@ -1,0 +1,294 @@
+basePath: /
+definitions:
+  model.AgeGroup:
+    properties:
+      energy_need:
+        description: 能量需求量 (kcal/day)
+        example: 1100
+        type: number
+      max_age:
+        example: 3
+        type: integer
+      min_age:
+        example: 2
+        type: integer
+      name:
+        example: 2-3岁
+        type: string
+    type: object
+  model.AgeGroupWeight:
+    properties:
+      age_group:
+        $ref: '#/definitions/model.AgeGroup'
+      weight:
+        description: 该年龄段在混合人群中的占比 (0-1)
+        example: 0.4
+        type: number
+    required:
+    - age_group
+    type: object
+  model.CalculateTargetRequest:
+    properties:
+      energy_target:
+        example: 1450
+        type: number
+      merged_nutrient_density:
+        $ref: '#/definitions/model.NutrientDensity'
+    required:
+    - energy_target
+    - merged_nutrient_density
+    type: object
+  model.NutrientDensity:
+    properties:
+      calcium:
+        description: 钙 (mg/1000kcal)
+        example: 600
+        type: number
+      carbohydrate:
+        description: 碳水化合物 (g/1000kcal)
+        example: 130
+        type: number
+      copper:
+        description: 铜 (mg/1000kcal)
+        example: 0.4
+        type: number
+      dietary_fiber:
+        description: 膳食纤维 (g/1000kcal)
+        example: 14
+        type: number
+      fat:
+        description: 脂肪 (g/1000kcal)
+        example: 35
+        type: number
+      folate:
+        description: 叶酸 (μg DFE/1000kcal)
+        example: 160
+        type: number
+      iodine:
+        description: 碘 (μg/1000kcal)
+        example: 90
+        type: number
+      iron:
+        description: 铁 (mg/1000kcal)
+        example: 9
+        type: number
+      magnesium:
+        description: 镁 (mg/1000kcal)
+        example: 140
+        type: number
+      manganese:
+        description: 锰 (mg/1000kcal)
+        example: 1.2
+        type: number
+      niacin:
+        description: 烟酸 (mg NE/1000kcal)
+        example: 6
+        type: number
+      phosphorus:
+        description: 磷 (mg/1000kcal)
+        example: 450
+        type: number
+      potassium:
+        description: 钾 (mg/1000kcal)
+        example: 2000
+        type: number
+      protein:
+        description: 蛋白质 (g/1000kcal)
+        example: 30
+        type: number
+      selenium:
+        description: 硒 (μg/1000kcal)
+        example: 25
+        type: number
+      sodium:
+        description: 钠 (mg/1000kcal)
+        example: 700
+        type: number
+      vitamin_a:
+        description: 维生素A (μg RAE/1000kcal)
+        example: 300
+        type: number
+      vitamin_b1:
+        description: 维生素B1 (mg/1000kcal)
+        example: 0.6
+        type: number
+      vitamin_b2:
+        description: 维生素B2 (mg/1000kcal)
+        example: 0.6
+        type: number
+      vitamin_b6:
+        description: 维生素B6 (mg/1000kcal)
+        example: 0.6
+        type: number
+      vitamin_b12:
+        description: 维生素B12 (μg/1000kcal)
+        example: 1.2
+        type: number
+      vitamin_c:
+        description: 维生素C (mg/1000kcal)
+        example: 40
+        type: number
+      vitamin_d:
+        description: 维生素D (μg/1000kcal)
+        example: 10
+        type: number
+      vitamin_e:
+        description: 维生素E (mg α-TE/1000kcal)
+        example: 5
+        type: number
+      vitamin_k:
+        description: 维生素K (μg/1000kcal)
+        example: 30
+        type: number
+      zinc:
+        description: 锌 (mg/1000kcal)
+        example: 4
+        type: number
+    type: object
+  model.WeightedNutrientRequest:
+    properties:
+      age_groups:
+        items:
+          $ref: '#/definitions/model.AgeGroupWeight'
+        type: array
+    required:
+    - age_groups
+    type: object
+host: localhost:8888
+info:
+  contact:
+    email: support@example.com
+    name: API Support
+    url: http://www.example.com/support
+  description: 基于营养素密度法的2-5岁年龄段合并营养目标计算系统
+  license:
+    name: Apache 2.0
+    url: http://www.apache.org/licenses/LICENSE-2.0.html
+  termsOfService: http://swagger.io/terms/
+  title: 混合人群营养目标设计系统 API
+  version: "1.0"
+paths:
+  /api/v1/nutrition/calculate/25-merged:
+    get:
+      consumes:
+      - application/json
+      description: 使用默认权重（各年龄段各占50%）计算2-5岁合并营养目标
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 2-5岁合并营养目标
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 计算失败
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 计算2-5岁合并营养目标
+      tags:
+      - 营养计算
+  /api/v1/nutrition/calculate/custom-merged:
+    post:
+      consumes:
+      - application/json
+      description: 根据自定义权重计算2-5岁合并营养目标
+      parameters:
+      - description: 自定义权重请求参数
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.WeightedNutrientRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 2-5岁合并营养目标
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 自定义权重计算2-5岁合并营养目标
+      tags:
+      - 营养计算
+  /api/v1/nutrition/calculate/target:
+    post:
+      consumes:
+      - application/json
+      description: 根据合并营养素密度和能量目标，计算每日营养素摄入量目标
+      parameters:
+      - description: 计算营养目标请求参数
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.CalculateTargetRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 营养目标结果
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 根据合并营养素密度推导营养目标
+      tags:
+      - 营养计算
+  /api/v1/nutrition/calculate/weighted:
+    post:
+      consumes:
+      - application/json
+      description: 根据各年龄段的权重，使用能量加权平均法计算合并营养素密度
+      parameters:
+      - description: 加权计算请求参数
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/model.WeightedNutrientRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 合并营养素密度结果
+          schema:
+            additionalProperties: true
+            type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 按能量加权平均计算合并营养素密度
+      tags:
+      - 营养计算
+  /api/v1/nutrition/standard:
+    get:
+      consumes:
+      - application/json
+      description: 获取2-3岁和4-5岁两个年龄段的标准营养素密度数据
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 标准营养素数据
+          schema:
+            additionalProperties: true
+            type: object
+      summary: 获取2-5岁各年龄段标准营养素数据
+      tags:
+      - 营养数据
+schemes:
+- http
+swagger: "2.0"
